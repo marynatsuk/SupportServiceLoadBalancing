@@ -1,0 +1,80 @@
+{% extends "manager/manager_base.html" %}
+{% block title %}Редагувати профіль: {{ worker.full_name }}{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h2>Редагувати профіль: {{ worker.full_name }}</h2>
+    <p><strong>Посада:</strong> {{ worker.current_department_record.title if worker.current_department_record else 'N/A'
+        }}</p>
+
+    <form method="POST" class="simple-form">
+
+        <hr>
+        <h3>Налаштування навантаження</h3>
+        <div class="form-group">
+            <label for="max_load">Максимальна кількість активних завдань:</label>
+            <input type="number" id="max_load" name="max_load" class="form-control" min="1" max="50"
+                value="{{ worker.max_load if worker.max_load else '' }}" placeholder="За замовчуванням (необмежено)">
+            <small class="form-text text-muted">Якщо залишити пустим, ліміту не буде.</small>
+        </div>
+
+        <hr>
+        <h3>Компетенції та Експертиза</h3>
+        <p class="form-description">Оберіть типи завдань та вкажіть рівень експертизи (1 - Новачок, 5 - Експерт).</p>
+
+        <div class="competency-list">
+            {% for task_type in all_task_types %}
+            {% set is_active = task_type.tasktype_id in current_competency_map %}
+            {% set current_level = current_competency_map.get(task_type.tasktype_id, 1) %}
+
+            <div class="competency-row"
+                style="display: flex; align-items: center; margin-bottom: 10px; padding: 5px; border-bottom: 1px solid #eee;">
+                <div style="flex: 0 0 40px;">
+                    <input type="checkbox" name="tasktypes" value="{{ task_type.tasktype_id }}"
+                        id="type-{{ task_type.tasktype_id }}" {% if is_active %}checked{% endif %}>
+                </div>
+
+                <div style="flex: 1;">
+                    <label for="type-{{ task_type.tasktype_id }}" style="margin: 0; font-weight: 500;">
+                        {{ task_type.name }}
+                    </label>
+                </div>
+
+                <div style="flex: 0 0 150px; display: flex; align-items: center;">
+                    <label for="exp-{{ task_type.tasktype_id }}"
+                        style="font-size: 0.8em; margin-right: 5px; margin-bottom: 0;">Рівень:</label>
+                    <input type="number" name="expertise_{{ task_type.tasktype_id }}"
+                        id="exp-{{ task_type.tasktype_id }}" class="form-control form-control-sm" min="1" max="5"
+                        value="{{ current_level }}" style="width: 60px;">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <hr>
+        <h3>Статус працівника</h3>
+        <div class="form-group">
+            <label for="worker_status">Статус:</label>
+            <select name="worker_status" id="worker_status" class="form-control">
+                {% for status in status_options %}
+                <option value="{{ status.value }}" {% if worker.worker_status==status %}selected{% endif %}>
+                    {{ status.value.replace('_', ' ')|title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="unavailable_until">Недоступний до:</label>
+            <input type="date" class="form-control" id="unavailable_until" name="unavailable_until"
+                value="{{ worker.unavailable_until.strftime('%Y-%m-%d') if worker.unavailable_until else '' }}">
+            <small>Заповнюйте тільки для статусу "On Vacation".</small>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+            <a href="{{ url_for('manager_views.manage_workers') }}" class="btn btn-cancel">Скасувати</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

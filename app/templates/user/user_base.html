@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>{% block title %}Портал Замовника{% endblock %}</title>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-name">
+            <span class="logo_name"> IT Portal </span>
+        </div>
+        <div class="menu-items">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('user_views.user_dashboard') }}">
+                        <i class="uil uil-check"></i>
+                        <span class="link-name"> Мої заявки </span>
+                    </a></li>
+                <li><a href="{{ url_for('user_views.new_request') }}">
+                        <i class="uil uil-envelope-upload"></i>
+                        <span class="link-name"> Створити заявку </span>
+                    </a></li>
+                <li><a href="{{ url_for('user_views.user_devices') }}">
+                        <i class="uil uil-laptop"></i>
+                        <span class="link-name"> Мої пристрої</span>
+                    </a></li>
+                <li><a href="{{ url_for('user_views.new_personal_device_request') }}">
+                        <i class="uil uil-envelope-upload"></i>
+                        <span class="link-name"> Запит на пристрій</span>
+                    </a></li>
+            </ul>
+
+            <ul class="logout-mod">
+                <li><a href="{{ url_for('user_views.user_profile') }}">
+                        <i class="uil uil-user-circle"></i>
+                        <span class="link-name"> Мій профіль</span>
+                    </a></li>
+                <li><a href="{{ url_for('auth.logout') }}">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name"> Вийти</span>
+                    </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="top">
+            <i class="uil uil-bars sidebar-toggle"></i>
+            <div class="search-box">
+                <i class="uil uil-search"></i>
+                <input type="text" placeholder="Пошук заявок...">
+            </div>
+
+        </div>
+
+        <div class="container flash-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+
+
+        {% block content %}{% endblock %}
+
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        xintegrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+        xintegrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        xintegrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const alerts = document.querySelectorAll('.alert-dismissible.fade.show');
+
+            alerts.forEach(function (alert) {
+                setTimeout(function () {
+                    $(alert).alert('close');
+                }, 5000);
+            });
+        });
+    </script>
+
+    {% block scripts %}
+
+    {% endblock %}
+</body>
+
+</html>

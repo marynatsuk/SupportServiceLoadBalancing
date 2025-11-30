@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+  <title>{% block title %}Панель Менеджера{% endblock %}</title>
+</head>
+
+<body>
+  <nav>
+    <div class="logo-name">
+      <span class="logo_name"> IT Portal </span>
+    </div>
+    <div class="menu-items">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('manager_views.manager_dashboard') }}">
+            <i class="uil uil-clipboard-notes"></i>
+            <span class="link-name"> Керування заявками </span>
+          </a></li>
+        <li><a href="{{ url_for('manager_views.manage_new_requests') }}">
+            <i class="uil uil-clipboard-notes"></i>
+            <span class="link-name"> Заявки без виконавця </span>
+          </a></li>
+        <li><a href="{{url_for('manager_views.manage_devices')}}">
+            <i class="uil uil-laptop"></i>
+            <span class="link-name"> Пристрої відділу </span>
+          </a></li>
+        <li><a href="{{ url_for('manager_views.manage_workers') }}">
+            <i class="uil uil-users-alt"></i>
+            <span class="link-name"> Мої працівники </span>
+          </a></li>
+      </ul>
+      <ul class="logout-mod">
+        <li><a href="{{ url_for('manager_views.manager_profile') }}">
+            <i class="uil uil-user-circle"></i>
+            <span class="link-name"> Мій профіль</span>
+          </a></li>
+        <li><a href="{{ url_for('auth.logout') }}">
+            <i class="uil uil-signout"></i>
+            <span class="link-name"> Вийти </span>
+          </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="dashboard">
+
+    <div class="flash-container-wrapper">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </div>
+    {% block content %}{% endblock %}
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+    crossorigin="anonymous"></script>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var alerts = $('.alert-dismissible.fade.show');
+
+      alerts.each(function () {
+        var alert = $(this);
+        setTimeout(function () {
+          alert.alert('close');
+        }, 5000);
+      });
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>
