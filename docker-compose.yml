@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your_super_secret_key  # Зміни на свій ключ!
+      # Рядок підключення до БД (ім'я хоста = назва сервісу db)
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/helpdesk_db
+    depends_on:
+      - db
+    volumes:
+      # Монтуємо папки з моделями, щоб не перебудовувати образ при зміні моделей
+      # (Або можна запекти їх в образ, якщо вони не змінюються)
+      - ./app/my_final_model:/app/app/my_final_model
+      - ./app/binary_goalkeeper_model:/app/app/binary_goalkeeper_model
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=helpdesk_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
